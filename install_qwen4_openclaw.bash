@@ -127,6 +127,7 @@ APT_PACKAGES=(
   gnupg
   libcurl4-openssl-dev
   pciutils
+  ffmpeg
   python3
   python3-pip
   python3-venv
@@ -339,6 +340,10 @@ providers["local"] = {
             "cost": {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0},
             "contextWindow": ctx_size,
             "maxTokens": 16384,
+            "compat": {
+                "supportedReasoningEfforts": ["low", "high", "xhigh"],
+                "reasoningEffortMap": {"medium": "high"},
+            },
         }
     ],
 }
@@ -372,6 +377,7 @@ fi
 atomic_write "${BIN_DIR}/start-qwen4-server.sh" 0755 <<EOF
 #!/usr/bin/env bash
 set -euo pipefail
+export PATH="/usr/local/bin:/usr/bin:/bin:\${PATH}"
 export LD_LIBRARY_PATH="/usr/lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu"
 [[ -d /usr/local/cuda/lib64 ]] && export LD_LIBRARY_PATH="/usr/local/cuda/lib64:\${LD_LIBRARY_PATH}"
 exec "${BIN_DIR}/llama-server" \\
