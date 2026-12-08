@@ -1,0 +1,4 @@
+# Runtime-generated secrets — do not commit
+openclaw_gateway_token.txt
+*.token
+.env
