@@ -21,7 +21,7 @@ MMPROJ_FILE="mmproj-Qwen4-35B-A3B-BF16.gguf"
 INCLUDE_VISION="${INCLUDE_VISION:-true}"
 LLAMA_HOST="${LLAMA_HOST:-127.0.0.1}"
 LLAMA_PORT="${LLAMA_PORT:-8080}"
-CTX_SIZE="${CTX_SIZE:-65536}"
+CTX_SIZE="${CTX_SIZE:-98304}"
 FORCE_REBUILD="${FORCE_REBUILD:-false}"
 FORCE_DOWNLOAD="${FORCE_DOWNLOAD:-false}"
 
@@ -371,7 +371,7 @@ log "Writing manual start scripts to ${BIN_DIR}..."
 
 VISION_FLAG=""
 if [[ "${INCLUDE_VISION}" == "true" ]]; then
-  VISION_FLAG="--mmproj \"${MODEL_DIR}/${MMPROJ_FILE}\" --image-min-tokens 1024"
+  VISION_FLAG="--mmproj \"${MODEL_DIR}/${MMPROJ_FILE}\" --image-min-tokens 1024 --no-mmproj-offload"
 fi
 
 atomic_write "${BIN_DIR}/start-qwen4-server.sh" 0755 <<EOF
@@ -386,7 +386,8 @@ exec "${BIN_DIR}/llama-server" \\
   --alias "qwen4-35b-a3b-uncensored" \\
   --host "${LLAMA_HOST}" \\
   --port "${LLAMA_PORT}" \\
-  --ctx-size "${CTX_SIZE}" \\
+  --ctx-size "${CTX_SIZE}" \
+  --parallel 1 \\
   -ngl 99 \\
   --load-mode mmap \\
   --lazy-mode on \\
